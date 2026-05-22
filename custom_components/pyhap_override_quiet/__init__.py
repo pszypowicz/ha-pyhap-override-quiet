@@ -9,7 +9,7 @@ defaults to StayArmed=0 but valid_values excludes 0).
 
 Replace override_properties with an equivalent that performs the membership
 check directly. See ikalchev/HAP-python#473 for the upstream issue and
-pszypowicz/HAP-python#1 for the proposed fix.
+ikalchev/HAP-python#491 for the proposed fix.
 
 The integration registers a config flow so it can be added via the UI without
 any configuration.yaml entry. An existing yaml entry is migrated to a config

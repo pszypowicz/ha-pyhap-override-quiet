@@ -2,6 +2,8 @@
 
 A tiny Home Assistant custom component that silences spurious `pyhap.characteristic` ERROR lines emitted at every HomeKit accessory build for alarm panels with a restricted `valid_values` set (e.g. no `ARM_HOME`).
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pszypowicz&repository=ha-pyhap-override-quiet&category=integration)
+
 The errors look like:
 
 ```

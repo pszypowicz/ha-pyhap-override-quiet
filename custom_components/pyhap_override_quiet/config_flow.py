@@ -11,6 +11,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 
+from . import PYHAP_HAS_FIX
 from .const import DOMAIN
 
 
@@ -24,9 +25,13 @@ class PyhapOverrideQuietConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Handle a flow initiated by the user from Settings - Devices & Services.
 
-        Shows a description on first call (user_input=None) and creates the entry
-        once the user clicks Submit.
+        Aborts when HAP-python already includes the fix. Otherwise shows a
+        description on first call (user_input=None) and creates the entry once
+        the user clicks Submit.
         """
+        if PYHAP_HAS_FIX:
+            return self.async_abort(reason="not_needed")
+
         await self.async_set_unique_id(DOMAIN)
         self._abort_if_unique_id_configured()
 

@@ -7,7 +7,25 @@
       }
     },
     "abort": {
-      "already_configured": "The patch is already installed."
+      "already_configured": "The patch is already installed.",
+      "not_needed": "This Home Assistant version already includes the fix, so this integration is not needed. Remove it in HACS."
+    }
+  },
+  "issues": {
+    "not_needed": {
+      "title": "Remove the pyhap override_properties quiet patch",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove the pyhap override_properties quiet patch",
+            "description": "This Home Assistant version includes HAP-python {pyhap_version}, which already has the fix. The integration no longer patches anything.\n\nSelect **Submit** to remove the integration entry. Then remove the integration in HACS and restart Home Assistant. If your `configuration.yaml` has a `pyhap_override_quiet:` line, remove that line too."
+          }
+        }
+      }
+    },
+    "update_home_assistant": {
+      "title": "Update Home Assistant, then remove the pyhap override_properties quiet patch",
+      "description": "Home Assistant {fixed_ha_version} and later include HAP-python {fixed_pyhap_version}, which has the same fix as this integration. This installation uses HAP-python {pyhap_version}, so the patch stays active for now.\n\nAfter you update Home Assistant to {fixed_ha_version} or later, this notice changes and lets you remove the integration."
     }
   }
 }

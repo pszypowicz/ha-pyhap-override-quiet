@@ -1,0 +1,21 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build zip and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # actions/checkout stores the pushed tag as a lightweight tag, so fetch
+      # the annotated tag object that carries the release notes.
+      - run: git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+      - run: .github/scripts/publish-release.sh --tag "${GITHUB_REF_NAME}"
+        env:
+          GH_TOKEN: ${{ github.token }}

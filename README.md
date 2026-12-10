@@ -1,9 +1,9 @@
 # ha-pyhap-override-quiet
 
-A small Home Assistant custom component that removes false `pyhap.characteristic` ERROR lines from the log. HomeKit writes these lines each time it builds an alarm panel accessory with a limited `valid_values` set, for example a panel without `ARM_HOME`.
-
 > [!IMPORTANT]
-> If you run Home Assistant 2026.12.0 or later, you do not need this integration. Follow [Removing the integration](#removing-the-integration). These versions include the fix from [ikalchev/HAP-python#491](https://github.com/ikalchev/HAP-python/pull/491) in HAP-python.
+> This repository is no longer necessary. Home Assistant 2026.12.0 and later include a patched HAP-python by default. The fix is [ikalchev/HAP-python#491](https://github.com/ikalchev/HAP-python/pull/491) in HAP-python 5.1.0. If you run one of these Home Assistant versions, follow [Removing the integration](#removing-the-integration) below.
+
+A small Home Assistant custom component that removes false `pyhap.characteristic` ERROR lines from the log. HomeKit writes these lines each time it builds an alarm panel accessory with a limited `valid_values` set, for example a panel without `ARM_HOME`.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pszypowicz&repository=ha-pyhap-override-quiet&category=integration)
 
